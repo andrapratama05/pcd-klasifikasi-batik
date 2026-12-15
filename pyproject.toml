@@ -17,4 +17,5 @@ dev = [
     "ipykernel>=7.3.0",
     "jupyter>=1.1.1",
     "pytest>=9.2.0",
+    "tkinterdnd2>=0.7.0",
 ]

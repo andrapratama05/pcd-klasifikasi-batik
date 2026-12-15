@@ -155,7 +155,7 @@ from src.predict import predict_image
 predict_image("data/demo/foto_saya.jpg")   # {'label': ..., 'top': [(label, skor), ...]}
 ```
 
-Aplikasi GUI (Tkinter) untuk demo: pilih gambar lewat tombol, lalu tampil citra asli, hasil grayscale + CLAHE, label prediksi, dan 3 kandidat teratas.
+Aplikasi GUI (Tkinter) untuk demo: pilih gambar lewat tombol atau seret (drag and drop) file ke jendela, lalu tampil citra asli, hasil grayscale + CLAHE, label prediksi, dan 3 kandidat teratas.
 
 ```bash
 uv run python -m src.app
