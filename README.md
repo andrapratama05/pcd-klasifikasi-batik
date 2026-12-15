@@ -155,6 +155,12 @@ from src.predict import predict_image
 predict_image("data/demo/foto_saya.jpg")   # {'label': ..., 'top': [(label, skor), ...]}
 ```
 
+Aplikasi GUI (Tkinter) untuk demo: pilih gambar lewat tombol, lalu tampil citra asli, hasil grayscale + CLAHE, label prediksi, dan 3 kandidat teratas.
+
+```bash
+uv run python -m src.app
+```
+
 Kalau versi scikit-learn berbeda dengan yang tercatat di metadata, akan muncul peringatan; jalankan ulang notebook 04 untuk membuat ulang model.
 
 ## Hasil

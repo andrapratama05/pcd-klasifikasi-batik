@@ -161,7 +161,8 @@ pattern = r"^(?P<motif>.+?) \((?P<idx>\d+)\)(?:_(?P<aug>\w+))?\.jpg$"  # case-in
 │   ├── preprocess.py
 │   ├── features.py         # glcm_features(), lbp_features()
 │   ├── evaluate.py         # metrik, confusion matrix
-│   └── predict.py          # predict_image() + CLI, memakai models/best_model.*
+│   ├── predict.py          # predict_image() + CLI, memakai models/best_model.*
+│   └── app.py              # GUI Tkinter untuk demo (uv run python -m src.app)
 ├── notebooks/
 │   ├── 01_dataset_dan_eda.ipynb
 │   ├── 02_preprocessing_dan_split.ipynb
@@ -238,6 +239,7 @@ Ditulis dalam Bahasa Indonesia baku, untuk dosen, anggota kelompok, dan orang ya
 
 - Tahap sekarang: **notebook 01–05 selesai dan dijalankan (24-11-2026); rangkuman di `results/ringkasan_hasil.md`.** Berikutnya: keputusan soal batasan "kain yang sama" (lihat di bawah).
 - Tahap uji coba klasifikasi (25-11-2026): notebook 04 menyimpan model terbaik menurut CV (S2 + SVM linear, C=100) **tanpa training ulang** ke `models/best_model.joblib` + `models/best_model.json` (skenario, kernel, params, urutan `feature_columns`, `IMG_SIZE`, kelas, versi scikit-learn), serta prediksi 12 model di data uji ke `results/test_predictions.csv`. `src/predict.py` berisi `predict_image(path)` (preprocessing + fitur yang sama persis, label + top-3 dari `decision_function`) dan CLI `uv run python -m src.predict <file|folder>`. Notebook `06_demo_klasifikasi.ipynb` mendemokan beberapa citra uji dan foto baru di `data/demo/` (foto tidak di-commit, hanya README-nya). `tests/test_predict.py` memastikan `predict_image` menghasilkan label yang sama dengan prediksi notebook 04 untuk ke-115 citra uji (di-skip bila data/model belum ada).
+- Aplikasi demo GUI (15-12-2026): `src/app.py` (Tkinter), lapisan tipis di atas `predict_image`; menampilkan citra asli, grayscale + CLAHE, label, dan top-3. Jalankan `uv run python -m src.app`. Prediksinya sama dengan CLI `src.predict`.
 - Diagnostik model (notebook 07, 26-11-2026; hanya data latih): tidak underfitting; overfitting ringan (F1 latih ≈ 1 vs validasi 0,94–0,98), hyperparameter terpilih di luar daerah overfitting; learning curve belum mendatar. Permutation test (100×): F1 label acak ±0,08, p = 0,01 → pipeline tidak bocor. Dataset punya 5 pasangan foto asli identik (Lumbon 17=25, 18=26, 19=27, 24=28; Madu Bronto 41=42), semua di data latih; efek ke CV −0,009 s.d. +0,001. CV per blok nomor foto (1–13, 14–26, 27–39, 40–52) menurunkan F1 0,13–0,19 (S2 0,821 ± 0,102; S4 0,824 ± 0,074), mengonfirmasi kebocoran kain. Ringkasan di `results/diagnostik_model.csv`.
 - Temuan validitas (notebook 04, bagian 5): foto uji hampir selalu punya foto latih dari kain fisik yang sama (tetangga terdekat selalu berlabel sama; selisih nomor foto bermedian 2). Split per foto asli mencegah kebocoran augmentasi, tetapi tidak mencegah kebocoran kain. Belum ada keputusan untuk mengubah desain.
 - [ ] Konfirmasi ke dosen: Opsi A (foto asli saja) sebagai eksperimen utama, Opsi B sebagai ablasi
